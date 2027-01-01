@@ -1,0 +1,81 @@
+# ==============================================================================
+# CUSTOM MOBS — MythicMobs + BetterModel (Paper 1.21.4)
+# Todos usam entidades base pacificas/neutras para funcionar mesmo em Peaceful!
+# ==============================================================================
+
+WerewolfBeast:
+  Type: WOLF
+  Display: '&8&lLobisomem'
+  Health: 180
+  Damage: 9.0
+  Armor: 6
+  Options:
+    MovementSpeed: 0.32
+    FollowRange: 30
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Silent: true
+    Despawn: false
+    KnockbackResistance: 0.5
+  Skills:
+    - model{mid=werewolf_beast_fix;n=false;d=false} @self ~onSpawn
+    - sound{s=entity.wolf.growl;v=1.0;p=0.6} @self ~onAttack
+    - sound{s=entity.wolf.hurt;v=0.9;p=0.65} @self ~onDamaged
+    - sound{s=entity.wolf.death;v=1.0;p=0.55} @self ~onDeath
+
+Tarakan:
+  Type: IRON_GOLEM
+  Display: '&6&lTarakan'
+  Health: 140
+  Damage: 7.5
+  Armor: 5
+  Options:
+    MovementSpeed: 0.28
+    FollowRange: 28
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Silent: true
+    Despawn: false
+    KnockbackResistance: 0.6
+  Skills:
+    - model{mid=tarakan_v2;n=false;d=false} @self ~onSpawn
+    - sound{s=entity.spider.ambient;v=0.9;p=0.7} @self ~onTimer:180
+    - sound{s=entity.spider.hurt;v=0.9;p=0.7} @self ~onDamaged
+    - sound{s=entity.spider.death;v=1.0;p=0.65} @self ~onDeath
+
+MontyMole:
+  Type: RABBIT
+  Display: '&6&lMonty Mole'
+  Health: 45
+  Damage: 3.0
+  Armor: 1
+  Options:
+    MovementSpeed: 0.26
+    FollowRange: 20
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Silent: true
+    Despawn: false
+  Skills:
+    - model{mid=monty_mole;n=false;d=false} @self ~onSpawn
+    - sound{s=entity.rabbit.hurt;v=0.8;p=0.8} @self ~onDamaged
+    - sound{s=entity.rabbit.death;v=0.9;p=0.75} @self ~onDeath
+
+FennecFox:
+  Type: FOX
+  Display: '&e&lRaposa Fennec'
+  Health: 35
+  Damage: 3.0
+  Armor: 0
+  Options:
+    MovementSpeed: 0.34
+    FollowRange: 22
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Silent: true
+    Despawn: false
+  Skills:
+    - model{mid=fennec_fox;n=false;d=false} @self ~onSpawn
+    - sound{s=entity.fox.ambient;v=0.8;p=1.2} @self ~onTimer:200
+    - sound{s=entity.fox.hurt;v=0.8;p=1.15} @self ~onDamaged
+    - sound{s=entity.fox.death;v=0.9;p=1.1} @self ~onDeath
