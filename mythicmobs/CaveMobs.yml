@@ -1,0 +1,83 @@
+# ==============================================================================
+# CAVE MOBS — MythicMobs + BetterModel (Paper 1.21.4)
+# Balanceamento: Full Ferro da conta | Sem armadura e dificil
+# ==============================================================================
+
+DeadTravelerSkeleton:
+  Type: SKELETON
+  Display: '&7Esqueleto Viajante'
+  Health: 22
+  Damage: 2.75
+  Armor: 1
+  Options:
+    MovementSpeed: 0.23
+    FollowRange: 24
+    PreventSunburn: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Silent: true
+    Despawn: true
+    KnockbackResistance: 0.1
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers
+    - randomlookaround
+  AITargetSelectors:
+    - clear
+    - players
+    - hurtbytarget
+  Drops:
+    - DeadTravelerDrops
+  Skills:
+    - model{mid=dead_traveler_skeleton;n=false;d=false} @self ~onSpawn
+    - setstance{stance=normal} @self ~onSpawn
+    - skill{s=DeadTraveler_Slash} @target ~onAttack
+    - skill{s=DeadTraveler_Charge} @target ~onTimer:110
+    - skill{s=DeadTraveler_ShieldAbsorb} @trigger ~onDamaged
+    - skill{s=DeadTraveler_Block} @self ~onDamaged 0.14
+    - sound{s=entity.skeleton.hurt;v=0.9;p=0.85} @self ~onDamaged
+    - skill{s=DeadTraveler_DeathFX} @self ~onDeath
+
+RedstoneGolem:
+  Type: IRON_GOLEM
+  Display: '&c&lGolem de Redstone'
+  Health: 352
+  Damage: 9.4
+  Armor: 10
+  BossBar:
+    Enabled: true
+    Title: '&c&lGolem de Redstone'
+    Range: 28
+    Color: RED
+    Style: SEGMENTED_10
+  Options:
+    MovementSpeed: 0.21
+    FollowRange: 26
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Silent: true
+    Despawn: true
+    KnockbackResistance: 0.85
+    MaxCombatDistance: 30
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers
+    - randomlookaround
+  AITargetSelectors:
+    - clear
+    - players
+    - hurtbytarget
+  Drops:
+    - RedstoneGolemDrops
+  Skills:
+    - model{mid=redstone_golem;n=false;d=false;s=0.75} @self ~onSpawn
+    - skill{s=RedstoneGolem_Slam} @target ~onAttack
+    - skill{s=RedstoneGolem_RedstoneMines} @target ~onTimer:200
+    - skill{s=RedstoneGolem_CoreNova} @self ~onTimer:280
+    - skill{s=RedstoneGolem_AmbientCore} @self ~onTimer:25
+    - sound{s=entity.iron_golem.hurt;v=1.1;p=0.65} @self ~onDamaged
+    - skill{s=RedstoneGolem_DeathFX} @self ~onDeath
